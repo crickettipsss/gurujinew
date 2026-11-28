@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#050e18">
+<title>GURU JI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050e18;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  color: #f4f8ff;
+}
+
+.page {
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: auto;
+  padding: clamp(6px, 1.5vh, 14px) 5.2%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, #06252b 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 90%, #00201e 0%, transparent 40%),
+    #050e18;
+}
+
+.top-label {
+  align-self: center;
+  padding: 8px 20px;
+  border: 1px solid #075b54;
+  border-radius: 40px;
+  color: #00e5ad;
+  background: #07312f;
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.profile {
+  width: clamp(90px, 23vw, 155px);
+  aspect-ratio: 1;
+  flex-shrink: 1;
+  align-self: center;
+  border-radius: 50%;
+  padding: 5px;
+  border: 5px solid #008d83;
+  box-shadow: 0 0 0 5px #073d3b, 0 0 22px #00b9a2;
+  overflow: hidden;
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.welcome {
+  color: #00dce7;
+  font-size: clamp(11px, 3.2vw, 16px);
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(30px, 9vw, 43px);
+  font-weight: 1000;
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: -1px;
+}
+
+.description {
+  color: #a1adbd;
+  font-size: clamp(12px, 3.5vw, 17px);
+  line-height: 1.4;
+  max-width: 360px;
+  align-self: center;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #68828f;
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.section-title:before,
+.section-title:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #19323d;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(7px, 1.5vh, 12px);
+}
+
+.card {
+  min-width: 0;
+  height: clamp(90px, 19vh, 140px);
+  background: linear-gradient(145deg, #102b39, #091b29);
+  border: 1px solid #24404e;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+}
+
+.emoji {
+  font-size: clamp(19px, 5vw, 30px);
+  margin-bottom: 5px;
+}
+
+.card h3 {
+  font-size: clamp(12px, 3.7vw, 17px);
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: #96a7b7;
+  font-size: clamp(10px, 3vw, 14px);
+  line-height: 1.4;
+}
+
+.join-heading {
+  font-size: clamp(23px, 7vw, 34px);
+  font-weight: 1000;
+}
+
+.join-sub {
+  color: #91a2b1;
+  font-size: clamp(11px, 3.3vw, 15px);
+  margin-top: 6px;
+}
+
+.join-btn {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(52px, 10vh, 88px);
+  border-radius: 19px;
+  background: linear-gradient(100deg, #08c8df, #00e6a5);
+  color: #002b31;
+  text-decoration: none;
+  font-size: clamp(14px, 4.1vw, 21px);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 0 22px #00d9ba40;
+}
+
+.access {
+  color: #91a6b3;
+  font-size: clamp(9px, 2.8vw, 14px);
+  white-space: nowrap;
+}
+
+.access span {
+  color: #00e6ae;
+  margin-right: 6px;
+}
+
+.footer-name {
+  color: #829ba8;
+  font-size: clamp(11px, 3.2vw, 14px);
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.disclaimer {
+  color: #647584;
+  font-size: clamp(8px, 2.5vw, 12px);
+  line-height: 1.4;
+  max-width: 360px;
+  align-self: center;
+}
+
+@media (max-height: 720px) {
+  .page {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .profile {
+    width: clamp(78px, 18vh, 120px);
+  }
+
+  .card {
+    height: clamp(78px, 16vh, 112px);
+  }
+
+  .emoji {
+    margin-bottom: 2px;
+  }
+
+  .card h3 {
+    margin-bottom: 3px;
+  }
+
+  .join-btn {
+    min-height: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <div class="top-label">● GURU JI</div>
+
+  <div class="profile">
+    <img src="logo.jpg" alt="GURU JI">
+  </div>
+
+  <section>
+    <div class="welcome">WELCOME TO THE</div>
+    <h1>GURU JI</h1>
+  </section>
+
+  <p class="description">
+    Your dedicated space for cricket insights, match reports &amp; informed discussions.
+  </p>
+
+  <div class="section-title">WHAT'S INSIDE</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🏏</div>
+      <h3>Match Reports</h3>
+      <p>Detailed cricket insights &amp; match breakdowns</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>Trading Insights</h3>
+      <p>Analysis-driven cricket market discussions</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <h3>Timely Updates</h3>
+      <p>Stay connected with match developments</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>Expert Perspective</h3>
+      <p>Structured reports &amp; analytical viewpoints</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="join-heading">GET THE GURU JI</div>
+    <p class="join-sub">
+      Be part of our cricket insights community.
+    </p>
+  </section>
+
+  <a class="join-btn"
+     href="https://t.me/+_Ri82ei-LjEzMDhl">
+    JOIN TELEGRAM CHANNEL →
+  </a>
+
+  <div class="access">
+    <span>●</span> ONE CLICK TO ACCESS THE COMMUNITY
+  </div>
+
+  <div class="footer-name">GURU JI</div>
+
+  <p class="disclaimer">
+    Cricket analysis and reports are informational.
+    No outcome or financial return is guaranteed.
+  </p>
+
+</main>
+</body>
+</html>
+
